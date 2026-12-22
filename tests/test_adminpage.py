@@ -1,4 +1,3 @@
-from time import sleep
 from pageObject.adminpage import Admin
 from utilities.baseclass import BaseClass
 
@@ -15,5 +14,4 @@ class Test_admin_suite(BaseClass):
             user.userrole_li().click()
 
         user.emp_name().send_keys("Awais")
-
-        sleep(10)
+        assert user.emp_name().get_attribute("value") == "Awais"
