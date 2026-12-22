@@ -1,6 +1,5 @@
 import pytest
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 
 driver = None
@@ -18,14 +17,11 @@ def setup(request):
     # random browser selection through cmd
     browser_name = request.config.getoption('browser_name')
     if browser_name == "chrome":
-        service_obj = Service("D:/chromedriver.exe")
-        driver = webdriver.Chrome(service=service_obj)
+        driver = webdriver.Chrome()
     elif browser_name == "firefox":
-        service_obj = Service("D:/geckodriver.exe")
-        driver = webdriver.Firefox(service=service_obj)
+        driver = webdriver.Firefox()
     elif browser_name == "IE":
-        service_obj = Service("D:/IEDriverServer.exe")
-        driver = webdriver.Ie(service=service_obj)
+        driver = webdriver.Ie()
     driver.implicitly_wait(10)
     driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
     # driver.maximize_window()
